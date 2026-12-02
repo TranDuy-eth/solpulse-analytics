@@ -28,11 +28,11 @@ Combining /coins/categories with /coins/markets (sparkline=true) and Onchain /ne
 ```
 
 ### 6. Anything Else?
-Replace `<VERCEL_URL>` and `<VIDEO_URL>` after deploying & uploading `demo/solpulse-demo.mp4`:
+Replace `<VIDEO_URL>` after uploading `demo/solpulse-demo.mp4` to YouTube or Loom:
 ```text
 GitHub Repository: https://github.com/TranDuy-eth/solpulse-analytics
-Live App (Vercel): <VERCEL_URL>
-Demo Video (<3m): <VIDEO_URL>
-Live Embed Widget Example: <VERCEL_URL>/embed/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?theme=light
-Solana Blink Endpoint: <VERCEL_URL>/api/actions/digest
+Live App (Vercel): https://solpulse-analytics.vercel.app
+Demo Video (2m12s): <VIDEO_URL>
+Live Embed Widget Example: https://solpulse-analytics.vercel.app/embed/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?theme=light
+Solana Blink Endpoint: https://solpulse-analytics.vercel.app/api/actions/digest
 ```

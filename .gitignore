@@ -29,3 +29,5 @@ next-env.d.ts
 /demo/*.png
 /demo/*.webm
 /demo/*.wav
+
+.vercel

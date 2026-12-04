@@ -1,0 +1,52 @@
+# SolPulse: Judge Guide
+
+Track 2: Analytics, Data & Media. Everything below can be checked from a browser or `curl`, with no wallet and no API key.
+
+**Live app:** https://solpulse-analytics.vercel.app
+
+## What it is
+
+Turns CoinGecko market and onchain data plus Solana RPC telemetry into publishable narratives: a sector rotation radar, a launchpad liquidity survival study, and embeddable live chart widgets for writers.
+
+## Check it in a few minutes
+
+1. Open the app and read the Narrative Rotation Radar. It ranks sectors by 24h market-cap movement and capital velocity (24h volume over market cap).
+2. Open the Launchpad Survival Study to see liquidity retention by pool age cohort across PumpSwap, Raydium, Meteora and Orca.
+3. Open an embed at `/embed/<mint>` to see the zero-chrome iframe widget writers can paste into Substack, Mirror or Notion.
+4. Call `/api/narratives` (above). The `dataTier` field shows which CoinGecko tier served the data.
+
+```bash
+curl -s https://solpulse-analytics.vercel.app/api/narratives
+curl -s https://solpulse-analytics.vercel.app/api/survival
+curl -s https://solpulse-analytics.vercel.app/actions.json
+```
+
+## Data sources
+
+- **CoinGecko:** CoinGecko market and category endpoints for sector data, and CoinGecko Onchain pool endpoints for launchpad cohorts and chart data.
+- **Solana:** Solana mainnet RPC for TPS and epoch telemetry, a Memo-program proof-of-publish for the daily digest hash, and a Solana Actions v2 Blink at `/api/actions/digest`.
+
+## What is live and what is only built
+
+| Part | Status |
+|---|---|
+| Narrative radar, survival study and embeds on live CoinGecko data | **Live** |
+| Solana TPS and epoch telemetry | **Live** |
+| Blink endpoint (`/actions.json`, `/api/actions/digest`) | **Live** |
+| Memo-program proof-of-publish | **Built**: needs a connected wallet to sign, so it is not exercised without one |
+| Automated tests | **None.** The repository has no test suite; CI runs a type check and a production build |
+
+## Where to look in the code
+
+- [`app/api/`](app/api/): API routes (narratives, survival, digest, embed-token, publish-proof, telemetry, search)
+- [`app/api/actions/digest/route.ts`](app/api/actions/digest/route.ts): Blink endpoint
+
+## Build locally
+
+```bash
+npm ci
+npx tsc --noEmit
+npm run build
+```
+
+GitHub Actions runs the same steps on every push. License: MIT.

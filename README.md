@@ -1,5 +1,9 @@
 # SolPulse — Solana Narrative Rotation, Launchpad Survival & Live Chart Embed Studio
 
+[![CI](https://github.com/TranDuy-eth/solpulse-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/TranDuy-eth/solpulse-analytics/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**For judges:** [Judge guide (`JUDGES.md`)](JUDGES.md) · [Live app](https://solpulse-analytics.vercel.app)
+
 > **Built for "Long Tail: A CoinGecko API Hackathon on Solana" (Track 2: Analytics, Data & Media)**
 
 Raw market tables do not tell a story — writers, analysts, and newsletters need **insight**. **SolPulse** turns live **CoinGecko market & onchain data** and **Solana Mainnet RPC telemetry** into clear, publishable market narratives, launchpad liquidity survival benchmarks, and self-updating chart widgets.

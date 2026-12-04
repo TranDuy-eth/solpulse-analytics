@@ -1,6 +1,7 @@
 {
   "name": "solpulse-analytics",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "SolPulse — Solana Narrative Rotation Radar, Launchpad Survival Study & Live Chart Embed Studio powered by CoinGecko API & Solana Mainnet RPC.",
   "scripts": {

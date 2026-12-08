@@ -61,3 +61,7 @@ npm run start
 ```
 
 > All CoinGecko API keys are strictly server-side (`process.env.COINGECKO_API_KEY`). Leave blank to run immediately on the public CoinGecko + Onchain fallback.
+
+---
+
+Data: [Powered by CoinGecko API](https://www.coingecko.com/en/api). Judge guide with verification commands: [JUDGES.md](JUDGES.md). Run `npm ci && npm test` to execute the unit tests.

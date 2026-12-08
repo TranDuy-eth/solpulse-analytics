@@ -141,7 +141,15 @@ export default function SolPulseHomePage() {
       </main>
 
       <footer className="border-t border-slate-800/80 bg-[#080C14] py-5 px-4 text-center text-xs text-slate-500">
-        Powered by <span className="text-slate-300 font-medium">CoinGecko API</span> &amp;{' '}
+        <a
+          href="https://www.coingecko.com/en/api"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-amber-400 hover:underline font-medium"
+        >
+          Powered by CoinGecko API
+        </a>{' '}
+        &amp;{' '}
         <span className="text-slate-300 font-medium">Solana Mainnet RPC</span> · SolPulse
         Analytics, Data &amp; Media Studio · Not financial advice.
       </footer>

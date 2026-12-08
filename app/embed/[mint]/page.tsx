@@ -186,7 +186,17 @@ export default function EmbedWidgetPage() {
             </span>
           )}
         </div>
-        <span className="text-[10px] font-mono opacity-75">Live via CoinGecko · SolPulse</span>
+        <span className="text-[10px] font-mono opacity-85">
+          <a
+            href="https://www.coingecko.com/en/api"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:opacity-100"
+          >
+            Powered by CoinGecko API
+          </a>{' '}
+          · SolPulse
+        </span>
       </div>
     </div>
   );

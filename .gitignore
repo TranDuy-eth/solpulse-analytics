@@ -31,3 +31,5 @@ next-env.d.ts
 /demo/*.wav
 
 .vercel
+SUBMISSION*.md
+demo/*.mp4

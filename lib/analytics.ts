@@ -8,6 +8,13 @@ import {
 } from './coingecko';
 import type { SolanaTelemetry } from './solana';
 
+export {
+  launchpadSurvivalToCsv,
+  launchpadSurvivalToMarkdown,
+  narrativesToCsv,
+  narrativesToMarkdown
+} from './analytics-exports';
+
 const STABLECOIN_IDS = new Set([
   'tether',
   'usd-coin',

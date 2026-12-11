@@ -13,8 +13,10 @@ import {
   YAxis
 } from 'recharts';
 import { Flame, Sparkles, TrendingUp, Code2, Radio } from 'lucide-react';
+import { narrativesToCsv, narrativesToMarkdown } from '@/lib/analytics-exports';
 import type { NarrativesApiResponse } from '@/lib/types';
 import type { SolanaTelemetry } from '@/lib/solana';
+import { ResearchExportButtons } from './ResearchExportButtons';
 
 function fmtUsd(v: number): string {
   if (!Number.isFinite(v) || v <= 0) return '$0';
@@ -63,6 +65,14 @@ export function NarrativeRotationView({
             </span>
             ) · SOL Dom {globalSnapshot.solDominancePct}%
           </span>
+        </div>
+
+        <div className="mb-4">
+          <ResearchExportButtons
+            fileName="solpulse-narrative-rotation.csv"
+            getCsv={() => narrativesToCsv(narratives)}
+            getMarkdown={() => narrativesToMarkdown(narratives)}
+          />
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-[#080C14]/80 p-4 space-y-2.5">

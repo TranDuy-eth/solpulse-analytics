@@ -11,7 +11,9 @@ import {
   YAxis
 } from 'recharts';
 import { Activity, Code2, Layers, ShieldCheck } from 'lucide-react';
+import { launchpadSurvivalToCsv, launchpadSurvivalToMarkdown } from '@/lib/analytics-exports';
 import type { SurvivalApiResponse } from '@/lib/types';
+import { ResearchExportButtons } from './ResearchExportButtons';
 
 function fmtUsd(v: number): string {
   if (!Number.isFinite(v) || v <= 0) return '$0';
@@ -52,6 +54,14 @@ export function LaunchpadSurvivalView({
           <span className="text-xs font-mono text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-full px-3 py-1">
             {data.totalPoolsAnalyzed} Live Pools Sampled
           </span>
+        </div>
+
+        <div className="mb-4">
+          <ResearchExportButtons
+            fileName="solpulse-launchpad-survival.csv"
+            getCsv={() => launchpadSurvivalToCsv(data)}
+            getMarkdown={() => launchpadSurvivalToMarkdown(data)}
+          />
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-[#080C14]/80 p-4 space-y-2">

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { AlertCircle, Loader2 } from 'lucide-react';
+import { CopyButton } from '@/components/CopyButton';
 import { Header, type SolPulseTab } from '@/components/Header';
 import { NarrativeRotationView } from '@/components/NarrativeRotationView';
 import { LaunchpadSurvivalView } from '@/components/LaunchpadSurvivalView';
@@ -22,6 +23,23 @@ export default function SolPulseHomePage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [dataTier, setDataTier] = useState<string>('CoinGecko Public + Onchain API');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab');
+    const mint = params.get('mint')?.trim();
+    if (tab === 'narratives' || tab === 'survival' || tab === 'embed' || tab === 'digest') {
+      setActiveTab(tab);
+    }
+    if (mint) setSelectedMint(mint);
+  }, []);
+
+  const getShareableViewLink = () => {
+    const url = new URL('/', window.location.origin);
+    url.searchParams.set('tab', activeTab);
+    if (activeTab === 'embed') url.searchParams.set('mint', selectedMint);
+    return url.href;
+  };
 
   useEffect(() => {
     let active = true;
@@ -96,7 +114,13 @@ export default function SolPulseHomePage() {
       />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 py-6 sm:py-8">
-        {loading ? (
+        <div className="mb-4 flex justify-end">
+          <CopyButton label="Copy Shareable View Link" getText={getShareableViewLink} />
+        </div>
+
+        {activeTab === 'embed' ? (
+          <EmbedStudioView selectedMint={selectedMint} onSelectMint={setSelectedMint} />
+        ) : loading ? (
           <div className="rounded-2xl border border-slate-800 bg-[#0E1523] p-14 flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
             <p className="text-sm text-slate-300">
@@ -125,13 +149,6 @@ export default function SolPulseHomePage() {
                   setSelectedMint(mint);
                   setActiveTab('embed');
                 }}
-              />
-            )}
-
-            {activeTab === 'embed' && (
-              <EmbedStudioView
-                selectedMint={selectedMint}
-                onSelectMint={(mint) => setSelectedMint(mint)}
               />
             )}
 

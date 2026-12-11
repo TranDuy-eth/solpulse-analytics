@@ -30,6 +30,15 @@ Raw market tables do not tell a story — writers, analysts, and newsletters nee
 
 ---
 
+## Research exports and shareable views
+
+- **Narrative Rotation Radar** exports the sector metrics as a CSV download or a Markdown table ready to paste into a brief.
+- **Launchpad Survival Study** exports overall, venue, and pool-age cohort metrics in the same two formats. Each export takes one click.
+- **Copy Shareable View Link** copies a URL for the current tab (`/?tab=narratives`, `/?tab=survival`, `/?tab=embed`, or `/?tab=digest`). Embed Studio links also carry the selected token as `/?tab=embed&mint=<mint>`.
+- `/llms.txt` lists the research views, API endpoints, and data attribution for automated discovery.
+
+---
+
 ## CoinGecko API Endpoints Used
 
 Supports **CoinGecko Pro / Analyst API** (`pro-api.coingecko.com/api/v3` with `x-cg-pro-api-key`), **CoinGecko Demo API** (`x-cg-demo-api-key`), and clean public fallback (`api.coingecko.com/api/v3` + `api.geckoterminal.com/api/v2`):
@@ -64,4 +73,6 @@ npm run start
 
 ---
 
-Data: [Powered by CoinGecko API](https://www.coingecko.com/en/api). Judge guide with verification commands: [JUDGES.md](JUDGES.md). Run `npm ci && npm test` to execute the unit tests.
+Run `npm ci && npm test` for 35+ offline unit tests covering analytics, research exports, and digest generation. See the verification commands in the [judge guide](JUDGES.md).
+
+[Powered by CoinGecko API](https://www.coingecko.com/en/api)

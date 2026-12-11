@@ -10,10 +10,10 @@ Turns CoinGecko market and onchain data plus Solana RPC telemetry into publishab
 
 ## Check it in a few minutes
 
-1. Open the app and read the Narrative Rotation Radar. It ranks sectors by 24h market-cap movement and capital velocity (24h volume over market cap).
-2. Open the Launchpad Survival Study to see liquidity retention by pool age cohort across PumpSwap, Raydium, Meteora and Orca.
-3. Open an embed at `/embed/<mint>` to see the zero-chrome iframe widget writers can paste into Substack, Mirror or Notion.
-4. Call `/api/narratives` (above). The `dataTier` field shows which CoinGecko tier served the data.
+1. Open `/?tab=narratives` to see sectors ranked by 24h market-cap movement and capital velocity (24h volume over market cap). Use **Export CSV** or **Copy Markdown Table** to capture the sector metrics in one click.
+2. Open `/?tab=survival` to see $25K and $100K liquidity retention across venues. The same export buttons capture overall, venue, and pool-age cohort metrics.
+3. Use **Copy Shareable View Link** to open the same tab in a new window. In Embed Studio, select a token and verify the copied link includes `/?tab=embed&mint=<mint>`. Visit `/embed/<mint>` to see its standalone iframe widget.
+4. Open `/?tab=digest` for the daily market brief and `/llms.txt` for plain-text discovery of the tools, APIs, and CoinGecko attribution. The `dataTier` field in `/api/narratives` shows which CoinGecko tier served the data.
 
 ```bash
 curl -s https://solpulse-analytics.vercel.app/api/narratives
@@ -34,12 +34,13 @@ curl -s https://solpulse-analytics.vercel.app/actions.json
 | Solana TPS and epoch telemetry | **Live** |
 | Blink endpoint (`/actions.json`, `/api/actions/digest`) | **Live** |
 | Memo-program proof-of-publish | **Built**: needs a connected wallet to sign, so it is not exercised without one |
-| Automated tests | **Live in CI**: unit tests in `tests/*.test.ts` run with `npm test` on every push, together with the type check and production build |
+| Automated tests | **Live in CI**. `npm test` runs 35+ offline unit tests covering analytics, exports, and digest generation. CI also runs the type check and production build. |
 
 ## Where to look in the code
 
 - [`app/api/`](app/api/): API routes (narratives, survival, digest, embed-token, publish-proof, telemetry, search)
 - [`app/api/actions/digest/route.ts`](app/api/actions/digest/route.ts): Blink endpoint
+- [`app/llms.txt/route.ts`](app/llms.txt/route.ts) serves the agent discovery document.
 
 ## Build locally
 
